@@ -17,6 +17,9 @@ L'objectif est de reproduire les tâches quotidiennes d'un administrateur systè
 | **Postes de travail** | Configuration DNS client, jonction d'un poste Windows au domaine |
 | **Automatisation** | Scripts PowerShell commentés et réutilisables (module ActiveDirectory) |
 | **Méthode** | Chaque action réalisée dans la console graphique **et** en PowerShell |
+| **Pare-feu** | OPNsense : segmentation serveurs / postes, DHCP, règles en refus par défaut, alias, journaux |
+
+> 📄 **Partie 2 : [Segmentation et filtrage avec OPNsense](docs/pare-feu-opnsense.md)**
 
 ---
 
@@ -151,10 +154,11 @@ Un aide-mémoire des commandes est disponible dans [`docs/aide-memoire-commandes
 
 ## Prochaines étapes
 
-- [ ] Tests depuis le poste client avec un compte du domaine : accès autorisé à `\\DC01\RH`, accès refusé à `\\DC01\Comptabilite`, application de la GPO (`gpresult /r`)
+- [x] Tests depuis le poste client avec un compte du domaine : accès autorisé à `\\DC01\RH`, accès refusé à `\\DC01\Comptabilite` → [validation](docs/pare-feu-opnsense.md#6-validation-de-bout-en-bout)
+- [ ] Vérifier l'application de la GPO sur le poste (`gpresult /r`)
 - [ ] GPO de blocage des périphériques USB sur l'OU Ordinateurs
 - [ ] Comptes d'administration séparés des comptes utilisateurs (modèle de tiering)
-- [ ] Segmentation réseau avec pfSense (VLAN, règles de filtrage)
+- [x] Segmentation réseau avec un pare-feu OPNsense → [partie 2](docs/pare-feu-opnsense.md)
 - [ ] Supervision des événements AD avec Wazuh et Sysmon
 
 ---
@@ -163,6 +167,9 @@ Un aide-mémoire des commandes est disponible dans [`docs/aide-memoire-commandes
 
 **Awelou TAFON** – Mastère Cybersécurité, Sup de Vinci (Paris)
 Recherche d'alternance en cybersécurité (SOC · Réseau · Audit)
+
+Conception, installation, configuration et tests du lab : Awelou TAFON.
+Commandes, scripts PowerShell et documentation réalisés avec l'assistance de **Claude Code** (Anthropic).
 
 <!-- Ajoutez vos liens : LinkedIn, e-mail professionnel -->
 
